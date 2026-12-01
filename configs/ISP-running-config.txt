@@ -1,0 +1,92 @@
+ISP#show running-config
+Building configuration...
+
+Current configuration : 1119 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ISP
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 55.55.55.102 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 55.55.55.106 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ ip address 1.1.1.254 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 55.55.55.100 255.255.255.252 55.55.55.101 
+ip route 55.55.55.104 255.255.255.252 55.55.55.105 
+ip route 10.10.1.0 255.255.255.0 55.55.55.101 
+ip route 10.10.2.0 255.255.255.0 55.55.55.101 
+ip route 10.10.5.0 255.255.255.0 55.55.55.101 
+ip route 10.10.3.0 255.255.255.0 55.55.55.105 
+ip route 10.10.4.0 255.255.255.0 55.55.55.105 
+ip route 10.10.6.0 255.255.255.0 55.55.55.105 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
